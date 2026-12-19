@@ -1,0 +1,9 @@
+# Free-product splittings under Wilton’s subgroup hypothesis
+
+Let $G$ be infinite, with every infinite-index subgroup free. Lean shows that $G$ is torsion-free and that it is free whenever it splits as a free product of at least two nontrivial groups. The formal statement covers an indexed family of factors and the binary free product. The classification of general groups satisfying the frozen hypotheses remains open. [Wilton, Question 0.1](https://arxiv.org/pdf/2406.02121v3#page=1) · [Frozen target](../../lean/targets/proposition/Target.lean) · [Topic discussion](https://github.com/lean4human/L4H-20261217-084906-D24A-FreeInfiniteIndexSubgroupsAndSurfaces/issues/2)
+
+A nonidentity torsion element would generate a finite cyclic subgroup. In an infinite group this subgroup has infinite index, so the hypothesis makes it free. Free groups are torsion-free, which rules out that element.
+
+In a free product, each factor embeds. Since the ambient group is torsion-free, a nontrivial factor is infinite. For a given factor, the projection onto any other factor kills the given factor and maps onto an infinite group. The kernel therefore has infinite index, as does the factor it contains. All factors are consequently free, and Mathlib’s free-product theorem makes the ambient group free.
+
+Use Lean 4.35.0 and Mathlib commit `56a005855ea17e0b0958f73ec801ae140b0a1679`. Put this directory and the built dependency libraries on `LEAN_PATH`. From here, compile the frozen target with `lean --trust=0 -DwarningAsError=true -o Target.olean ../../lean/targets/proposition/Target.lean` and then run `lean --trust=0 -DwarningAsError=true FreeProductReduction.lean`. All three declarations depend on `propext`, `Classical.choice` and `Quot.sound`. The original research files are available under CC BY 4.0. [License](https://creativecommons.org/licenses/by/4.0/)
